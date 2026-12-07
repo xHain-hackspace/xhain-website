@@ -258,3 +258,13 @@
 
 - id: "on"
   translation: "auf"
+
+## ACCESSIBILITY ##
+- id: "skipToContent"
+  translation: "Zum Inhalt springen"
+
+- id: "toggleAttribution"
+  translation: "Bildnachweis anzeigen"
+
+- id: "footerNavigation"
+  translation: "Fußzeile"

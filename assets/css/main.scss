@@ -2,12 +2,56 @@
 @import "variables";
 @import "frontpage";
 @import "header";
+@import "navigation";
 @import "footer";
 @import "button";
 @import "calendar";
 
 html {
     scroll-behavior: smooth;
+}
+
+// OS setting "reduce motion": disable transitions, animations and smooth scrolling.
+// Scroll-linked effects in main.js (header color, scroll hint opacity) stay on: they are not time-based.
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important; // otherwise infinite animations loop every 0.01ms and flicker
+    }
+}
+
+// Skip link: first tab stop (baseof.html), visible only on keyboard focus
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 12px;
+    z-index: 100;
+    padding: 10px 16px;
+    background: $secondary-color;
+    color: #000;
+    font-weight: 700;
+    border-radius: 0 0 6px 6px;
+
+    &:focus {
+        top: 0;
+        color: #000;
+    }
+}
+
+// Footer headings: h2 for a clean outline, styled small
+.footer-title {
+    font-size: 1em;
+    width: auto;
+    border: 0;
+    padding: 0;
+    margin: 1.2em 0 0.3em;
 }
 
 html,
@@ -36,13 +80,20 @@ h1 {
     font-size: 2.35em;
 }
 
+// Line above headings as border-top, not text-decoration: overline
+// (overline repeats on every wrapped line).
 h2 {
-    font-size: 1.5em;
-    margin-bottom: 15px;
+    font-size: 2em;
+    margin-bottom: 25px;
+    margin-top: 1em;
+    width: fit-content;
+    max-width: 100%;
+    border-top: 3px solid currentColor;
+    padding-top: 6px;
 }
 
 h3 {
-    font-size: 1.2em;
+    font-size: 1.35em;
 }
 
 h4 {
@@ -57,13 +108,14 @@ h6 {
     font-size: 0.9em;
 }
 
+// Inline code: dark box in header green (was red on light grey)
 code {
     font-family: "Source Code Pro", "Consolas", monospace;
-    font-size: 0.8em;
-    color: red;
-    padding: 1px 3px;
-    background-color: #f7f7f9;
-    border: 1px solid #e1e1e8;
+    font-size: 0.85em;
+    color: #fff;
+    padding: 1px 5px;
+    background-color: $header-color;
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 3px;
 }
 
@@ -71,6 +123,7 @@ body {
     margin: 0;
     padding: 0;
     background-color: $base-color;
+    background-image: $base-gradient;
     color: $font-color;
     font-family: $font-family-common;
     font-size: 18px;
@@ -83,8 +136,18 @@ a {
     text-decoration: none;
 }
 
+// Hover: white + underline. The former orange ($main-color) only reached
+// 1.9–2.7:1 on the green gradient (WCAG minimum 4.5:1). Do not use it for text.
 a:hover {
-    color: $main-color;
+    color: #fff;
+    text-decoration: underline;
+}
+
+// Always underline links in content: color must not be the only cue (WCAG 1.4.1).
+main a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
 }
 
 /**
@@ -125,12 +188,56 @@ hr {
 }
 
 main {
-    margin: 130px 0 60px 0;
+    margin: ($header-height + 44px) 0 60px 0;
+}
+
+// Same line height on front page and subpages (front page has no <article>).
+// 1.6 is above the WCAG 1.4.12 recommendation of 1.5 for body text.
+main {
+    line-height: 1.6;
 }
 
 main article {
     font-size: 1em;
-    line-height: 1.4em;
+}
+
+// Reading column: all content (text, headings, images) in one centered column
+// of ~75 chars per line. In em so it scales with font size.
+// The calendar keeps its full width (.calendar-wrapper in _calendar.scss).
+#main-wrapper {
+    max-width: $content-width;
+}
+
+// Hyphenate long German words instead of overflowing.
+// Relies on <html lang> being set in baseof.html.
+main p,
+main li {
+    hyphens: auto;
+    -webkit-hyphens: auto;
+}
+
+// Screen reader only text (e.g. "opens in new tab", space map route description)
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+// Space map (shortcode spacemap). Its route description is .visually-hidden.
+.space-map {
+    margin: 1.5em 0;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
 }
 
 footer {
@@ -146,16 +253,9 @@ nav ul {
     text-transform: uppercase;
     list-style-type: none;
     padding: 0 0 0 0;
-    font-size: 0.8em;
+    font-size: 0.9em;
     font-weight: 600;
     color: $font-color;
-}
-
-li.language-switch,
-li.calendar-link {
-    border-top: 1px solid $secondary-color;
-    padding: 10px 0 0 0;
-    margin-top: 10px;
 }
 
 .logo {
@@ -284,9 +384,13 @@ iframe {
     height: 24px;
     box-sizing: border-box;
     border-radius: 12px;
-    outline: none;
     top: 0;
     border: 0;
+
+    &:focus-visible {
+        outline: 2px solid #000;
+        outline-offset: 2px;
+    }
 }
 
 .image-attribution-inner {
@@ -303,31 +407,11 @@ iframe {
 
 @media screen and (min-width: 900px) {
     main {
-        margin: 150px 0 60px 0 !important;
+        margin: ($header-height + 64px) 0 60px 0 !important;
     }
 
     #main-navigation .mobile {
         display: none !important;
-    }
-
-    #main-navigation .desktop {
-        display: block !important;
-
-        li {
-            margin-left: 10px;
-        }
-
-        .language-switch,
-        .calendar-link {
-            border-top: none;
-            border-left: 1px solid $secondary-color;
-            margin-left: 20px;
-            padding-left: 20px;
-        }
-    }
-
-    #main-navigation .desktop li {
-        display: inline;
     }
 
     #footer-wrapper {
@@ -349,28 +433,46 @@ iframe {
             float: right;
             text-align: right;
 
-            h5 {
+            .footer-title {
                 text-align: right;
             }
         }
     }
 }
 
+// Large screens (27" monitors, Retina "more space"): slightly larger font;
+// the reading column grows with it via em.
+@media screen and (min-width: 1800px) {
+    body {
+        font-size: 20px;
+    }
+
+    #header-wrapper,
+    #footer-wrapper {
+        max-width: $max-width-wide;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    h2 {
+        font-size: 1.55em; // ~28px instead of 36px
+    }
+}
+
 @media screen and (max-width: 400px) {
     main {
-        margin: 105px 0 50px 0;
+        margin: ($header-height-small + 35px) 0 50px 0;
     }
 
     header {
-        padding-bottom: 5px;
+        padding-bottom: 20px; // 18 + 50 + 20 = $header-height-small
     }
 
     header .logo {
         font-size: 1em;
-        height: auto;
-        margin-top: 15px;
-        padding-left: 50px;
-        background-size: 45px 40px;
+        margin-top: 18px;
+        padding-left: 62px;
+        background-size: 56px 50px;
         height: 50px;
 
         a {
@@ -385,7 +487,7 @@ iframe {
     }
 
     #main-navigation ul {
-        padding: 22px 5px 5px 5px;
+        padding: 21px 5px 5px 5px; // vertically centers the menu button on the logo
     }
 
     #footer-wrapper {

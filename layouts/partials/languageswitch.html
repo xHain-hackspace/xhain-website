@@ -1,7 +1,7 @@
 {{ if hugo.IsMultilingual }}
 	{{ range .Translations }}
-		<li class="language-switch" >
-			<a href="{{ .Permalink }}">{{ .Site.Language.Label }}</a>
+		<li class="nav-secondary language-switch">
+			<a href="{{ .Permalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Site.Language.Label }}</a>
 		</li>
 	{{ end }}
 {{ end }}

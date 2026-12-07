@@ -98,11 +98,11 @@ title = "Find us elsewhere"
   url = "participate"
 
 [[languages.de.menu.main]]
-  weight = 3
+  weight = 5
   identifier = "faq"
   name = "FAQ"
   url = "https://wiki.x-hain.de/en/about-xhain/FAQ"
-  params = { newTab = true }
+  params = { newTab = true, secondary = true }
 
 
 [[languages.de.menu.main]]
@@ -125,11 +125,11 @@ title = "Find us elsewhere"
 
 
 [[languages.en.menu.main]]
-  weight = 3
+  weight = 5
   identifier = "faq"
   name = "FAQ"
   url = "https://wiki.x-hain.de/en/about-xhain/FAQ"
-  params = { newTab = true }
+  params = { newTab = true, secondary = true }
 
 
 [[languages.en.menu.main]]

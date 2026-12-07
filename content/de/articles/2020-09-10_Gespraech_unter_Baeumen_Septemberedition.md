@@ -20,7 +20,7 @@ Eine Stunde lang werden wir spielen, lachen, lernen und rätseln - ein kleiner B
 
 Am 15. September um 19 Uhr treffen wir uns im Internet oder im xHain, Grünberger Str. 16 in Berlin-Friedrichshain.
 
-Für das physische Miteinander haben wir im xHain Regeln aufgestellt.Ausführlich findet ihr sie [hier](https://x-hain.de/de/post/2020-09-09_covid19houserule_update/) - die Zusammenfassung ist:
+Für das physische Miteinander haben wir im xHain Regeln aufgestellt.Ausführlich findet ihr sie [hier](https://x-hain.de/de/blog/2020/09/09/covid-19-space-rules-the-update/) - die Zusammenfassung ist:
 
 1. Maskenpflicht, wenn man nicht am Tisch sitzt, sondern sich durch den Raum bewegt, und Anwesenheitsliste ausfüllen.
 

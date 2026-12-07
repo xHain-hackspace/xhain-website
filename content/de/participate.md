@@ -25,7 +25,7 @@ Für eure Projekte gib es die folgenden Arbeitsbereiche und Ausstattung:
 - **Nähecke** mit Nähmaschinen, Overlock und Strickmaschine.
 - **Werkzeuge** aller Art gibt es in den jeweiligen Arbeitsbereichen.
 
-![](/images/space-map.png)
+{{< spacemap >}}
 
 Die Arbeitsbereiche und deren Werkeuge sind farblich markiert. Alle elektrischen Geräte erfordern eine Sicherheitseinweisung durch eine autorisierte Person. Im Wiki findet ihr einen genaueren <a href="https://wiki.x-hain.de/en/Branches">Überblick über unsere Arbeitsbereiche und Geräte</a>.
 

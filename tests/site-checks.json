@@ -1,0 +1,76 @@
+{
+  "_comment": "Expectations for tests/check_site.py. Paths are relative to the build output folder. Every page also runs the general checks. Rule names are shown in the (German) test output.",
+
+  "languages": ["de", "en"],
+
+  "required_pages": [
+    "de/index.html",
+    "en/index.html",
+    "de/contact/index.html",
+    "en/contact/index.html",
+    "de/participate/index.html",
+    "en/participate/index.html",
+    "de/support/index.html",
+    "en/support/index.html",
+    "de/privacy/index.html",
+    "en/privacy/index.html",
+    "de/blog/index.html",
+    "en/blog/index.html"
+  ],
+
+  "page_rules": [
+    {
+      "name": "Straßenkarte",
+      "pages": ["de/index.html", "en/index.html", "de/contact/index.html", "en/contact/index.html"],
+      "selectors": ["#map"],
+      "scripts": ["/js/maplibre-gl.js", "/js/map."]
+    },
+    {
+      "name": "Raumplan mit Wegbeschreibung für Screenreader",
+      "pages": ["de/index.html", "en/index.html", "de/participate/index.html", "en/participate/index.html"],
+      "selectors": ["figure.space-map img[alt]", "div.visually-hidden h3", "div.visually-hidden h4"],
+      "forbidden_selectors": ["details.space-map-text"]
+    },
+    {
+      "name": "Startseite: unsichtbare h1",
+      "pages": ["de/index.html", "en/index.html"],
+      "selectors": ["h1.visually-hidden", "#frontpage-hero", "#content", "#frontpage-hero div.scroll-hint[aria-hidden=true]"]
+    }
+  ],
+
+  "files": [
+    "js/maplibre-gl.js",
+    "js/mapstyle.json",
+    "css/maplibre-gl.css",
+    "images/space-map.png",
+    "images/hero.jpg",
+    "images/logo/xhain.svg",
+    "fonts/OpenSans-latin-wght-normal.woff2",
+    "fonts/OpenSans-latin-wght-italic.woff2",
+    "favicon.ico"
+  ],
+
+  "css_must_contain": [
+    ".skip-link",
+    ".visually-hidden",
+    ":focus-visible",
+    "prefers-reduced-motion",
+    ".is-open",
+    "mask-position",
+    "#map"
+  ],
+
+  "js_main_must_contain": [
+    "aria-expanded",
+    "is-open",
+    "pointerdown",
+    "Escape",
+    "image-attribution-button",
+    "scroll-hint"
+  ],
+
+  "ignore_link_prefixes": [
+    "/de/calendar",
+    "/en/calendar"
+  ]
+}

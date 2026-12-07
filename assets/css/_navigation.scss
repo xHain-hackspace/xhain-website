@@ -1,0 +1,246 @@
+// Main navigation in the header (markup: layouts/partials/navigation.html)
+//
+// Primary group (.nav-primary): Vorbeikommen / Mitmachen / Unterstützen
+//   -> outlined pill buttons
+// Secondary group (.nav-secondary): calendar, FAQ, language switch
+//   -> quiet text links after a divider; the calendar is the only colored item
+// Breakpoint 900px: below it the list is a collapsible dropdown (.nav-toggle).
+
+$nav-target: 44px; // minimum touch target size (WCAG 2.5.5)
+$nav-border: rgba(255, 255, 255, 0.35);
+$nav-divider: rgba(255, 255, 255, 0.2);
+$nav-speed: 0.15s;
+$nav-open-speed: 0.35s; // mobile menu open/close duration
+
+#main-navigation {
+  a,
+  .nav-toggle {
+    transition: color $nav-speed, background-color $nav-speed, border-color $nav-speed;
+  }
+
+  // Visible keyboard focus. Never remove outlines without a replacement.
+  a:focus-visible,
+  .nav-toggle:focus-visible {
+    outline: 2px solid $secondary-color;
+    outline-offset: 3px;
+  }
+}
+
+// Menu button (mobile only)
+.nav-toggle {
+  font: inherit;
+  text-transform: inherit;
+  color: #fff;
+  background: transparent;
+  border: 1px solid $nav-border;
+  border-radius: 999px;
+  min-height: $nav-target;
+  padding: 0 18px;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-expanded="true"] {
+    background-color: $secondary-color;
+    border-color: $secondary-color;
+    color: #000;
+  }
+}
+
+// Mobile: opened menu as a list with tall rows
+#main-navigation .desktop {
+  clear: both;
+
+  li {
+    border-top: 1px solid $nav-divider;
+  }
+
+  a {
+    display: block;
+    padding: 12px 4px;
+    min-height: $nav-target;
+    box-sizing: border-box;
+  }
+
+  .nav-primary a {
+    color: #fff;
+
+    &:hover {
+      color: $secondary-color;
+    }
+
+    &[aria-current="page"] {
+      color: $secondary-color;
+    }
+  }
+
+  .nav-secondary a {
+    color: $font-color;
+    font-size: 0.85em;
+
+    &:hover {
+      color: $secondary-color;
+    }
+  }
+
+  // divider between primary and secondary group
+  .nav-primary + .nav-secondary {
+    border-top: 1px solid $secondary-color;
+  }
+
+  // calendar stands out through color, icon and full font size
+  .nav-calendar a {
+    color: $secondary-color;
+    font-size: 1em;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+}
+
+.nav-icon {
+  flex: none;
+}
+
+// Mobile: the menu opens as a downward "wipe".
+// Height grows (main.js sets max-height to the real scrollHeight) while a mask
+// slides down whose leading edge fades from alpha 1 to 0.
+// The mask is 3x the menu height: top third opaque, middle third gradient,
+// bottom third transparent. mask-position 100% = closed, 0 = open.
+// State is the .is-open class (toggled by main.js), never inline display.
+// Closed: visibility hidden, so links are unreachable by Tab and screen readers.
+// The <noscript> block in head.html must override all of this (menu open without JS).
+@media screen and (max-width: 899.98px) {
+  #main-navigation .desktop {
+    display: block;
+    overflow: hidden;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0; // otherwise a 5px strip stays visible when closed (≤ 400px rule)
+    visibility: hidden;
+    // margin, not padding: included in scrollHeight immediately when main.js measures it
+    > li:first-child {
+      margin-top: 8px;
+    }
+
+    -webkit-mask-image: linear-gradient(to bottom, #000 33.33%, transparent 66.67%);
+    mask-image: linear-gradient(to bottom, #000 33.33%, transparent 66.67%);
+    -webkit-mask-size: 100% 300%;
+    mask-size: 100% 300%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+    transition:
+      max-height $nav-open-speed ease,
+      -webkit-mask-position $nav-open-speed ease,
+      mask-position $nav-open-speed ease,
+      visibility 0s linear $nav-open-speed; // hide only after the close animation
+
+    &.is-open {
+      visibility: visible;
+      overflow-y: auto; // very short screens (landscape): menu scrolls
+      overscroll-behavior: contain;
+      -webkit-mask-position: 0 0;
+      mask-position: 0 0;
+      transition-delay: 0s;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main-navigation .desktop {
+    transition: none !important;
+  }
+}
+
+// Desktop: buttons in one row
+@media screen and (min-width: 900px) {
+  #main-navigation .desktop {
+    display: flex !important;
+    max-height: none !important; // override the inline value main.js may have set
+    visibility: visible;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    clear: none;
+    padding-top: 34px; // centers 40px buttons on the logo (logo spans 16–91px)
+
+    li {
+      display: block;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 16px;
+    }
+
+    .nav-primary a {
+      border: 1px solid $nav-border;
+      border-radius: 999px;
+
+      &:hover {
+        background-color: $secondary-color;
+        border-color: $secondary-color;
+        color: #000;
+      }
+
+      &[aria-current="page"] {
+        border-color: $secondary-color;
+        color: $secondary-color;
+
+        &:hover {
+          color: #000;
+        }
+      }
+    }
+
+    .nav-secondary a {
+      padding: 0 8px;
+      text-underline-offset: 5px;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    .nav-primary + .nav-secondary {
+      border: 0;
+      border-left: 1px solid $nav-divider;
+      margin-left: 12px;
+      padding-left: 12px;
+    }
+
+    // calendar: lime outline, the only colored item so it is found immediately
+    .nav-calendar a {
+      padding: 0 14px;
+      border: 1px solid $secondary-color;
+      border-radius: 999px;
+      font-size: 1em;
+
+      &:hover {
+        background-color: $secondary-color;
+        color: #000;
+        text-decoration: none;
+      }
+
+      &[aria-current="page"] {
+        background-color: $secondary-color;
+        color: #000;
+      }
+    }
+  }
+}

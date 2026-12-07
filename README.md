@@ -157,6 +157,24 @@ hyperlink public_html/ --sources .
 
 See [hyperlink documentation](https://github.com/untitaker/hyperlink) for more options.
 
+## Site Checks
+
+`tests/check_site.py` builds the site into a temporary folder and checks every
+page: one `h1`, `alt` on all images, skip link, menu button with
+`aria-expanded`, link names, duplicate IDs, dead internal links (including
+absolute `https://x-hain.de/...` links), map and floor plan markup, required
+CSS/JS rules, font files and matching i18n keys in DE and EN. Per-page
+expectations live in `tests/site-checks.json`. Python 3 standard library only.
+
+```bash
+python3 tests/check_site.py            # build and check
+python3 tests/check_site.py --dir public   # check an existing build
+python3 tests/check_site.py --strict   # treat warnings as errors
+```
+
+Exit code 0 means all checks passed. Design and accessibility rules are in
+[DESIGN.md](DESIGN.md).
+
 ## Calendar
 
 The calendar is managed by [Nextcloud](https://files.x-hain.de/apps/calendar/dayGridMonth/now).

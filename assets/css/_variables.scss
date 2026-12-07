@@ -4,7 +4,16 @@ $main-color: #FD6B58;
 $secondary-color: #aed919;
 $tertiary-color: #673ab7;
 $fourth-color: #2196f3;
-$base-color: #002225;
+$base-color: #005643;         // midpoint of $base-gradient, fallback color
+// Contrast checked against both gradient ends: text #e0e0e0 ≥ 6.1:1, links #aed919 ≥ 4.9:1 (WCAG AA).
+// Re-check both ends before changing any of these colors.
+$base-gradient: linear-gradient(90deg, rgb(0, 84, 30) 12%, rgb(0, 88, 104) 100%);
 $font-color: #e0e0e0;
 $link-color: #aed919;
-$max-width: 960px;
+$max-width: 960px;           // header and footer
+$max-width-wide: 1080px;     // header and footer on screens ≥ 1800px
+$content-width: calc(36em + 40px); // reading column: 36em text (~75 chars per line) + 2 × 20px padding
+$header-rgb: 10, 38, 26;     // #0a261a dark green; comma list so it can feed rgb(var(--header-rgb)) and main.js
+$header-color: rgb(10, 38, 26); // same color as a Sass color value (rgb($header-rgb) does not compile)
+$header-height: 108px;       // 1.25 × 86px; must equal logo margin-top + height + header padding-bottom
+$header-height-small: 88px;  // 1.25 × 70px, screens ≤ 400px

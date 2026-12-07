@@ -1,8 +1,8 @@
-<footer>
+<footer aria-label="{{ i18n "footerNavigation" }}">
   <div id="footer-wrapper">
     <div class="first-part">
-      <h5>{{ .Site.Params.tools.title }}:</h5>
-      <nav id="tools-navigation">
+      <h2 class="footer-title" id="footer-tools">{{ .Site.Params.tools.title }}</h2>
+      <nav id="tools-navigation" aria-labelledby="footer-tools">
         <ul>
           {{- $currentPage := . -}} {{ range .Site.Menus.tools -}}
           <li class="">
@@ -13,8 +13,8 @@
           {{- end }}
         </ul>
       </nav>
-      <h5>{{ .Site.Params.social.title }}:</h5>
-      <nav id="social-navigation">
+      <h2 class="footer-title" id="footer-social">{{ .Site.Params.social.title }}</h2>
+      <nav id="social-navigation" aria-labelledby="footer-social">
         <ul>
           {{- $currentPage := . -}} {{ range .Site.Menus.social -}}
           <li class="">
@@ -27,8 +27,8 @@
       </nav>
     </div>
     <div class="second-part">
-      <h5>{{ .Site.Params.info.title }}:</h5>
-      <nav id="footer-navigation">
+      <h2 class="footer-title" id="footer-info">{{ .Site.Params.info.title }}</h2>
+      <nav id="footer-navigation" aria-labelledby="footer-info">
         <ul>
           {{ range .Site.Menus.footer.ByWeight }}
           <li>

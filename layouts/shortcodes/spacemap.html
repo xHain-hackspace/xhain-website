@@ -1,0 +1,121 @@
+{{- /*
+  Space map image with alt text and a route description for screen readers only.
+
+  - Alt text is short: what the image shows, and that a description follows.
+  - The route description is .visually-hidden but sits right after the image in
+    reading order. Do NOT make it a visible <details> block: rejected in
+    design review because it confuses sighted visitors.
+  - Structured with headings (h3/h4) so screen reader users can jump to one
+    entrance or skip the whole block.
+  - Directions are from the viewpoint of a person entering through the door
+    marked with an arrow in the plan, back to the street:
+    "geradeaus"/"straight ahead" = away from the street (left in the image),
+    "rechts"/"right" = up in the image, "links"/"left" = down in the image.
+  - When static/images/space-map.png changes, update both DE and EN text.
+
+  Usage in Markdown: {{< spacemap >}}
+  Heading levels: the shortcode is placed under an h2, hence h3 and h4.
+*/ -}}
+{{- $de := eq .Page.Language.Lang "de" -}}
+<figure class="space-map">
+  <img src="/images/space-map.png" width="1920" height="2404" loading="lazy"
+    {{- if $de }}
+    alt="Raumplan des xHain mit den Eingängen Grünberger Straße 16, 18 und 20, dem Keller unter Nummer 16 und dem Parklet in der Kadiner Straße 3. Eine Wegbeschreibung folgt als Text."
+    {{- else }}
+    alt="Floor plan of xHain with the entrances Grünberger Straße 16, 18 and 20, the basement below number 16 and the parklet at Kadiner Straße 3. A route description follows as text."
+    {{- end }}
+  />
+</figure>
+{{- if $de }}
+<div class="visually-hidden">
+  <h3>Raumplan als Wegbeschreibung</h3>
+  <p>Alle Richtungen gelten ab der Eingangstür, mit dem Rücken zur Straße. Geradeaus heißt: von der Straße weg nach hinten. Jeder Eingang führt in einen eigenen Bereich.</p>
+
+  <h4>Grünberger Straße 16: Haupteingang und Lobby</h4>
+  <ul>
+    <li>Direkt an der Tür: rechts ein Feuerlöscher, links ein Erste-Hilfe-Kasten.</li>
+    <li>Du stehst in der Lobby, dem größten Raum. Sie reicht geradeaus weit nach hinten.</li>
+    <li>Gleich rechts führt ein kurzer Gang zum Laserlab. Die Tür zum Laserlab ist am Ende des Gangs, innen daneben ein Feuerlöscher.</li>
+    <li>Im Gang auf der linken Seite: die Tür zum Fotolabor Darkhain.</li>
+    <li>Geradeaus durch die Lobby: rechts die Tür zum Audio-Video-Raum AVX, davor ein Feuerlöscher.</li>
+    <li>Am hinteren Ende der Lobby: die Elektronikwerkbank.</li>
+    <li>Hinten links ein Durchgang in den hinteren Bereich. Dort sofort rechts: die Treppe in den Keller. Hinter der Treppe, ebenfalls rechts: WC mit Erste-Hilfe-Kasten.</li>
+    <li>Weiter geradeaus: links die Teeküche, dahinter das Lager. Am Durchgang zur Teeküche ein Feuerlöscher und ein Erste-Hilfe-Kasten.</li>
+    <li>Notausgang: ganz hinten links, neben dem Lager.</li>
+  </ul>
+
+  <h4>Keller unter Nummer 16</h4>
+  <ul>
+    <li>Die Treppe kommt in der Scubar an, dem mittleren Kellerraum. Feuerlöscher in der Scubar.</li>
+    <li>Zur Straßenseite hin: eine Tür zur Hobelhöhle, der Holzwerkstatt. Neben der Tür ein Erste-Hilfe-Kasten und ein Feuerlöscher.</li>
+    <li>Zur Hofseite hin: durch eine Tür zum 3D-Laboratorium. Feuerlöscher im Raum.</li>
+  </ul>
+
+  <h4>Grünberger Straße 18: eigener Eingang</h4>
+  <ul>
+    <li>Vorderer Raum: rechts der Xpress-Bereich für Papier, Druck und Basteln, links die Nähecke für Textilien. Geradeaus an der Wand ein Feuerlöscher.</li>
+    <li>Vorne rechts, an der Rückwand, ein Durchgang in den mittleren Raum.</li>
+    <li>Mittlerer Raum: rechts das 3D-Laboratorium, links die Schmuckwerkstatt. Ebenfalls links eine Tür als Notausgang.</li>
+    <li>Weiter geradeaus: die Kombüse (Küche), ganz hinten das WC. Feuerlöscher am Durchgang zur Kombüse.</li>
+    <li>Zweiter Notausgang: ganz hinten rechts.</li>
+  </ul>
+
+  <h4>Grünberger Straße 20: eigener Eingang</h4>
+  <ul>
+    <li>Vorderer Raum: die Lichtung für Treffen. Links ein abgetrennter Kinderbereich.</li>
+    <li>Geradeaus links ein kleiner Flur mit Feuerlöscher. Im Flur links der Notausgang.</li>
+    <li>Vom Flur aus: geradeaus und rechts der Co-Working-Raum, links die Teeküche, dahinter das WC.</li>
+  </ul>
+
+  <h4>Kadiner Straße 3: Parklet</h4>
+  <ul>
+    <li>Um die Ecke in der Kadiner Straße: eine Sitzfläche im Freien am Straßenrand, mit Pflanzkasten.</li>
+  </ul>
+</div>
+{{- else }}
+<div class="visually-hidden">
+  <h3>Floor plan as a route description</h3>
+  <p>All directions start at the entrance door, with your back to the street. Straight ahead means away from the street towards the back. Each entrance leads into its own area.</p>
+
+  <h4>Grünberger Straße 16: main entrance and lobby</h4>
+  <ul>
+    <li>Right at the door: a fire extinguisher on the right, a first aid kit on the left.</li>
+    <li>You are in the lobby, the largest room. It reaches far back, straight ahead.</li>
+    <li>Immediately to the right, a short corridor leads to the laser lab. The laser lab door is at the end of the corridor, with a fire extinguisher just inside.</li>
+    <li>On the left side of the corridor: the door to the Darkhain photo lab.</li>
+    <li>Straight on through the lobby: on the right, the door to the audio-video room AVX, with a fire extinguisher in front of it.</li>
+    <li>At the back end of the lobby: the electronics workbench.</li>
+    <li>At the back left, a passage leads to the rear area. Immediately on the right: the stairs to the basement. Behind the stairs, also on the right: toilet with a first aid kit.</li>
+    <li>Further straight on: the tea kitchen on the left, the storage room behind it. A fire extinguisher and a first aid kit by the passage to the tea kitchen.</li>
+    <li>Emergency exit: at the very back on the left, next to the storage room.</li>
+  </ul>
+
+  <h4>Basement below number 16</h4>
+  <ul>
+    <li>The stairs arrive in the Scubar, the middle basement room. Fire extinguisher in the Scubar.</li>
+    <li>Towards the street side: a door to the Hobelhöhle, the woodworking shop. Next to the door a first aid kit and a fire extinguisher.</li>
+    <li>Towards the courtyard side: through a door to the 3D lab. Fire extinguisher in the room.</li>
+  </ul>
+
+  <h4>Grünberger Straße 18: separate entrance</h4>
+  <ul>
+    <li>Front room: on the right the Xpress area for paper, printing and crafts, on the left the sewing corner for textiles. Straight ahead on the wall a fire extinguisher.</li>
+    <li>Front right, in the back wall, a passage to the middle room.</li>
+    <li>Middle room: on the right the 3D lab, on the left the jewelry workshop. Also on the left a door used as emergency exit.</li>
+    <li>Further straight on: the Kombüse (kitchen), and the toilet at the very back. Fire extinguisher by the passage to the Kombüse.</li>
+    <li>Second emergency exit: at the very back on the right.</li>
+  </ul>
+
+  <h4>Grünberger Straße 20: separate entrance</h4>
+  <ul>
+    <li>Front room: the Lichtung for meet-ups. On the left a separate children's area.</li>
+    <li>Ahead on the left a small hallway with a fire extinguisher. In the hallway on the left the emergency exit.</li>
+    <li>From the hallway: straight on and to the right the co-working room, on the left the tea kitchen, with the toilet behind it.</li>
+  </ul>
+
+  <h4>Kadiner Straße 3: parklet</h4>
+  <ul>
+    <li>Around the corner in Kadiner Straße: an outdoor seating area at the roadside, with a planter.</li>
+  </ul>
+</div>
+{{- end }}
