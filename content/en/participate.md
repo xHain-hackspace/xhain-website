@@ -25,7 +25,7 @@ For your projects there are the following work areas and equipment:
 - **Textiles** with sewing machines, overlock and knitting machine.
 - **Tools** of all kinds are available in the respective work areas.
 
-![](/images/space-map.png)
+{{< spacemap >}}
 
 The work areas and their tools are marked in color. All electric devices require a safety briefing by an authorized person. In our wiki you will find a more <a href="https://wiki.x-hain.de/en/Branches">detailed overview of our work areas and devices</a>.
 

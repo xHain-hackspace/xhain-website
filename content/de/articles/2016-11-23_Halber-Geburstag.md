@@ -13,7 +13,7 @@ tags:
   - events
 ---
 
-# Halber Geburtstag - ganzes Yeah!
+## Halber Geburtstag - ganzes Yeah!
 
 Im Mai wurde der xHain mit einer Party eröffnet, ein halbes Jahr später ist es wieder an der Zeit zu feiern - so laden wir euch anlässlich unseres halben Geburtstages ganz herzlich ein. Für Getränke und Musik sorgen wir, ihr bringt euch und eure Freund:innen mit! **DJ Localhorst** wird für uns auflegen.  
 Seit Mai ist der xHain fleißig gesprießt und viele neue Tools und Features sind dazugekommen, aber davon überzeugt ihr euch am besten selbst am Samstag! Ab **20:00** öffnen wir unsere Türen (aka unsere Tür) und freuen uns riesig, wenn ihr dabei seid. Wir sehen uns!

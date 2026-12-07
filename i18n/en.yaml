@@ -260,3 +260,13 @@
 
 - id: "on"
   translation: "on"
+
+## ACCESSIBILITY ##
+- id: "skipToContent"
+  translation: "Skip to content"
+
+- id: "toggleAttribution"
+  translation: "Show image credit"
+
+- id: "footerNavigation"
+  translation: "Footer"

@@ -2,6 +2,7 @@
 <html lang="{{ .Site.Language.Locale }}">
 {{ block "head" . }}{{ partial "head" . }}{{ end }}
 <body{{ if .IsHome }} id="frontpage"{{ end }}>
+  <a class="skip-link" href="#main-wrapper">{{ i18n "skipToContent" }}</a>
   {{ block "header" . }}{{ partial "header" .}}{{ end }}
   {{ block "main" . }}{{ end }}
   {{ block "footer" . }}{{ partial "footer" . }}{{ end }}

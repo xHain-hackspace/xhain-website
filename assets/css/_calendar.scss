@@ -62,7 +62,7 @@
 
     .month_header {
         position: sticky;
-        top: 100px;
+        top: $header-height; // sticks right below the fixed header
         background: $base-color;
         z-index: 5;
         padding: 1rem 0;
@@ -238,7 +238,7 @@
         cursor: pointer;
     }
 
-    #info_title {
+    .info_title {
         font-size: 2rem;
         line-height: 2rem;
         font-weight: bold;
@@ -253,7 +253,7 @@
         }
     }
 
-    #info_description {
+    .info_description {
         padding: 1rem 0;
         font-size: 1rem;
 
@@ -262,11 +262,11 @@
         }
     }
 
-    #info_date_time {
+    .info_date_time {
         font-weight: bold;
     }
 
-    #info_location {
+    .info_location {
         margin: 0.5rem 0;
     }
 }

@@ -1,7 +1,5 @@
 #frontpage {
-  header.semi-transparent {
-    background-color: rgba(0, 0, 0, 0.5) !important;
-  }
+  
 
   #frontpage-hero {
     background: $main-color;
@@ -30,12 +28,85 @@
       }
     }
   }
+  // Scroll hint: arrow at the bottom center of the hero, signals that content
+  // follows below the photo (users thought the page had not finished loading).
+  // Decorative only: pointer-events: none here, aria-hidden="true" in index.html.
+  // Requested look: bare white arrow (no circle), bold, sharp corners
+  // (stroke-linecap butt / stroke-linejoin miter in the SVG).
+  // Glow is a halo BEHIND the arrow: ::before holds a blurred lime radial-gradient
+  // at z-index -1 inside isolation: isolate. Do not replace it with a colored
+  // drop-shadow: that tints the arrow's edges (rejected in design review).
+  // The 1.5px dark drop-shadow on the SVG separates arrow and glow.
+  // Opacity is set inline by main.js (updateScrollHint) from the scroll position.
+  .scroll-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100vh - 92px);
+    top: calc(100svh - 92px); // svh: stays above the mobile browser toolbar
+    width: 44px;
+    height: 44px;
+    margin: 0 auto;
+    color: #fff;
+    pointer-events: none;
+    isolation: isolate; // own stacking context so ::before (z-index -1) stays above the hero photo
+    animation: scroll-hint-bounce 2s ease-in-out infinite;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -22px;
+      z-index: -1;
+      border-radius: 50%;
+      background: radial-gradient(closest-side,
+        rgba($secondary-color, 1) 0%,
+        rgba($secondary-color, 0.85) 30%,
+        rgba($secondary-color, 0.4) 60%,
+        rgba($secondary-color, 0) 100%);
+      filter: blur(8px);
+    }
+
+    svg {
+      display: block;
+      filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.85));
+    }
+
+    // Set by main.js when opacity reaches 0.
+    &.is-hidden {
+      visibility: hidden;
+    }
+  }
+
   #content {
+   
     position: absolute;
     margin-top: 100vh;
     width: 100%;
     z-index: 2;
+    background-image: $base-gradient;
     background-color: $base-color;
     box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+
+   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 100px);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 100px);
+  }
+}
+
+// Downward bounce: drop, small rebound, then rest. Disabled under prefers-reduced-motion.
+@keyframes scroll-hint-bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(10px);
+  }
+  60% {
+    transform: translateY(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #frontpage .scroll-hint {
+    animation: none;
   }
 }

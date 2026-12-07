@@ -4,18 +4,24 @@ header {
   position: fixed;
   width: 100%;
   z-index: 10;
-  background-color: #000;
   top: 0;
+  // Default: opaque dark green. On the front page main.js (updateHeader) sets
+  // --header-bg: black at MIN_ALPHA over the hero, blending to green at full
+  // opacity while scrolling past it.
+  --header-rgb: #{$header-rgb};
+  background-color: var(--header-bg, rgb(var(--header-rgb)));
   box-shadow: 0 1px 10px rgba(0, 0, 0, 0.1);
-  padding-bottom: 16px;
+  padding-bottom: 17px; // 16 + 75 + 17 = $header-height
 
   .logo {
-    background: url("/images/logo/xhain.svg") no-repeat;
-    padding-left: 70px;
-    margin: 10px 0 0 0;
+    background: url("/images/logo/xhain.svg") no-repeat left center;
+    padding-left: 88px;
+    margin: 16px 0 0 0;
     float: left;
-    height: 60px;
-    background-size: 65px 60px;
+    height: 75px;
+    background-size: 81px 75px;
+    display: flex;
+    align-items: center;
 
     a {
       color: #fff;
@@ -26,8 +32,6 @@ header {
 
   #main-navigation {
     display: contents;
-    margin-top: 2px;
-    float: right;
     text-align: right;
 
     ul {
@@ -35,16 +39,12 @@ header {
     }
 
     .mobile li {
-      cursor: pointer;
       display: contents;
-    }
-
-    .desktop {
-      display: none;
     }
   }
 
   nav ul {
-    padding: 28px 0 0 0;
+    margin: 0;
+    padding: 32px 0 0 0; // vertically centers the 44px menu button on the logo
   }
 }

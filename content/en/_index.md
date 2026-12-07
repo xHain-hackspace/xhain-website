@@ -29,7 +29,7 @@ Whether you're a hacker, maker, or just curious, you're welcome at xHain! It doe
 
 **We want everyone to feel comfortable at xHain!**
 
-<a href="https://wiki.x-hain.de/en/about-xhain/xRoots"><img alt="xRoots symbol" src="/images/logo/xroots.png" style="float: left; padding: 10px 15px 0 0; width: 85px; height: auto;" /></a>
+<a href="https://wiki.x-hain.de/en/about-xhain/xRoots"><img alt="xRoots logo: about the xRoots mentors on the wiki" src="/images/logo/xroots.png" style="float: left; padding: 10px 15px 0 0; width: 85px; height: auto;" /></a>
 
 Our <a href="https://wiki.x-hain.de/en/about-xhain/xRoots">xRoots mentors</a> are here to help you get started, show you around at xHain, and answer your questions. If you have special needs or concerns, we will take care of them. Just look for people with the xRoots logo/badge on monday nights or talk to us in the <a href="https://chat.x-hain.de">chat</a>.
 
@@ -38,7 +38,7 @@ xHain is a smoke-free place. If you want to smoke, you can do so outside. If you
 
 ## The space
 
-![](/images/space-map.png)
+{{< spacemap >}}
 
 Find out what you can do at xHain on the [participate page](/en/participate).
 

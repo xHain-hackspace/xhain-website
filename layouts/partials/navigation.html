@@ -1,17 +1,32 @@
-<nav id="main-navigation">
+<nav id="main-navigation" aria-label="{{ if eq .Language.Lang "de" }}Hauptnavigation{{ else }}Main navigation{{ end }}">
     <ul class="mobile">
-      <li>menu</li>
+      <li><button type="button" class="nav-toggle" aria-controls="main-menu" aria-expanded="false">menu</button></li>
     </ul>
-    <ul class="desktop">
+    <ul class="desktop" id="main-menu">
         {{- $currentPage := . -}}
+        {{- $here := strings.TrimSuffix "/" $currentPage.Permalink -}}
         {{ range .Site.Menus.main -}}
-            <li>
-                <a href="{{ .URL | absLangURL }}#content"{{ if .Params.newTab }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Name }}</a>
+            {{- if not .Params.secondary }}
+            {{- $url := strings.TrimSuffix "/" (.URL | absLangURL) }}
+            <li class="nav-primary">
+                <a href="{{ .URL | absLangURL }}#content"{{ if eq $url $here }} aria-current="page"{{ end }}{{ if .Params.newTab }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Name }}</a>
             </li>
+            {{- end }}
         {{- end }}
-        <li class="calendar-link">
-            <a href="{{ "calendar" | absLangURL }}#content">{{ .Site.Params.calendarName }}</a>
+        {{- $calUrl := strings.TrimSuffix "/" ("calendar" | absLangURL) }}
+        <li class="nav-secondary nav-calendar calendar-link">
+            <a href="{{ "calendar" | absLangURL }}#content"{{ if eq $calUrl $here }} aria-current="page"{{ end }}>
+                <svg class="nav-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><rect x="1.5" y="3" width="13" height="11.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 6.5h13M5 1v3.5M11 1v3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                {{ .Site.Params.calendarName }}
+            </a>
         </li>
+        {{ range .Site.Menus.main -}}
+            {{- if .Params.secondary }}
+            <li class="nav-secondary">
+                <a href="{{ .URL | absLangURL }}"{{ if .Params.newTab }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Name }}{{ if .Params.newTab }}<span class="visually-hidden">{{ if eq $currentPage.Language.Lang "de" }} (öffnet in neuem Tab){{ else }} (opens in new tab){{ end }}</span>{{ end }}</a>
+            </li>
+            {{- end }}
+        {{- end }}
         {{ partial "languageswitch.html" . }}
     </ul>
 </nav>

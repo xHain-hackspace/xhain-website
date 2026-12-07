@@ -1,13 +1,22 @@
 {{ define "main" }}
 <div id="frontpage-hero">
   <div class="image-attribution">
-    <button class="image-attribution-button" title="Toggle attribution" aria-label="Toggle attribution" aria-pressed="false"></button>
-    <div class="image-attribution-inner" role="list">Photo by <a href="https://nezoomie.pictures">NeZoomie Pictures</a></div>
+    <button type="button" class="image-attribution-button" aria-label="{{ i18n "toggleAttribution" }}" aria-expanded="false"></button>
+    <div class="image-attribution-inner">Photo by <a href="https://nezoomie.pictures">NeZoomie Pictures</a></div>
+  </div>
+  {{- /* Scroll hint: without it visitors see only the photo and assume the page
+         has not finished loading. Decorative: not clickable, aria-hidden (screen
+         readers reach the content anyway). Styles: _frontpage.scss; fade-out:
+         updateScrollHint in main.js. */}}
+  <div class="scroll-hint" aria-hidden="true">
+    <svg focusable="false" width="44" height="44" viewBox="0 0 24 24"><path d="M12 2v18M4 12l8 8 8-8" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="miter"/></svg>
   </div>
 </div>
 <div id="content">
   <main>
     <div id="main-wrapper">
+      {{- /* Every page needs exactly one h1 (screen reader users jump to it first). The front page has no visible title, so it is visually hidden. */ -}}
+      <h1 class="visually-hidden">{{ .Site.Title }}</h1>
       {{ .Content }}
     </div>
   </main>

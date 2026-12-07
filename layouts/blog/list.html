@@ -10,8 +10,8 @@
       <div class="image">
         {{ if .Params.image_reference }}
         <div class="image-attribution">
-          <button class="image-attribution-button" title="Toggle attribution" aria-label="Toggle attribution" aria-pressed="false"></button>
-          <div class="image-attribution-inner" role="list">
+          <button type="button" class="image-attribution-button" aria-label="{{ i18n "toggleAttribution" }}" aria-expanded="false"></button>
+          <div class="image-attribution-inner">
             {{ if .Params.image_url }}
             <a href="{{ .Params.image_url }}">
             {{ end }}
@@ -22,7 +22,10 @@
           </div>
         </div>
         {{ end }}
-        <a href="{{.Permalink}}"><img src="{{ .Params.image | absURL }}" /></a>
+        {{ with .Params.image }}
+        {{- /* Image is decorative next to the linked title: alt="" and removed from tab order to avoid a duplicate link */ -}}
+        <a href="{{ $.Permalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . | absURL }}" alt="" loading="lazy" /></a>
+        {{ end }}
       </div>
       <p>{{ .Summary }}</p>
       <p><a class="button" href="{{.Permalink}}">{{ i18n "continueReading" }}</a></p>
